@@ -1,0 +1,37 @@
+{
+  "name": "burrowly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "vite",
+    "dev:api": "node --env-file-if-exists=.env --watch --experimental-strip-types server/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run typecheck && vite build",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env --experimental-strip-types server/index.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@solidjs/router": "2.0.1",
+    "@solidjs/web": "2.0.6",
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "nodemailer": "10.6.10",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/nodemailer": "8.0.2",
+    "concurrently": "10.1.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}
